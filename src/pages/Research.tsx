@@ -70,11 +70,6 @@ const Research = () => {
                     {talks[0].event}
                   </span>
                 </div>
-                <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6">
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/90 text-stone-950 shadow-md group-hover:bg-amber-400 transition-colors">
-                    <FiBookOpen className="text-sm" /> Read the story
-                  </span>
-                </div>
               </Link>
 
               {/* Concise Talk Details & CTA Button */}
