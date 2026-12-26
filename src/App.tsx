@@ -11,6 +11,7 @@ import Home from "./pages/Home";
 const Projects = lazy(() => import("./pages/Projects"));
 const ProjectCaseStudy = lazy(() => import("./pages/ProjectCaseStudy"));
 const Research = lazy(() => import("./pages/Research"));
+const TalkStory = lazy(() => import("./pages/TalkStory"));
 const Album = lazy(() => import("./pages/Album"));
 const Credentials = lazy(() => import("./pages/Credentials"));
 
@@ -31,6 +32,7 @@ function App() {
                   <Route path="/work/:slug" element={<ProjectCaseStudy />} />
                   <Route path="/research" element={<Research />} />
                   <Route path="/speaking" element={<Research />} />
+                  <Route path="/speaking/:slug" element={<TalkStory />} />
                   <Route path="/album" element={<Album />} />
                   <Route path="/credentials" element={<Credentials />} />
                 </Routes>

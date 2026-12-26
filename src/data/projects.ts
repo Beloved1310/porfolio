@@ -22,8 +22,6 @@ export interface CaseStudy {
   challenges: ChallengeStory[];
 
   context?: string;
-  simulation?: { label: string; to: string };
-  liveSimulation?: "lar";
   story?: { label: string; to: string };
   // Backward compatibility fields
   approach?: string[];
@@ -100,7 +98,6 @@ export const projects: Project[] = [
       ],
       impact:
         "The result is a content workflow you can review. Claims are checked against sources, a person approves every post, and you can watch each run live. It is also where I test the LAR framework.",
-      simulation: { label: "Try the LAR governance simulation", to: "/projects/lar-framework#lar-framework-simulation" },
     },
   },
   {
@@ -118,7 +115,7 @@ export const projects: Project[] = [
     slides: [{ label: "View the LLMday London slides", url: "https://canva.link/5rtgq6go8cba1ha" }],
     categories: ["AI", "Backend"],
     caseStudy: {
-      role: "Creator. I designed the framework, built it on open standards and made the live demo.",
+      role: "Creator. I designed the framework and built it on open standards.",
       problem:
         "At work, an AI agent often runs with the developer's full login. If it misreads a task, or someone tricks it with a hidden instruction, nothing stops it from opening private files or moving money. The logs only show a bot account, so you cannot tell which person started it.",
       challenges: [
@@ -138,12 +135,11 @@ export const projects: Project[] = [
           engineeringDecision:
             "Attribute. Every request carries proof of the person it acts for. Require. High-risk actions use CIBA to ask that person for approval on their phone before they go ahead.",
           impact:
-            "Every request shows who it was for, and the demo shows a risky action waiting for approval.",
+            "Every request shows who it was for, and a risky action waits until that person approves it.",
         },
       ],
       impact:
-        "I published LAR as a framework, presented it at LLMday London and built a live simulator. The demo shows how narrow access, a named person and phone approval fit into one agent workflow.",
-      liveSimulation: "lar",
+        "I published LAR as a framework and presented it at LLMday London. It brings narrow access, a named person and phone approval into one agent workflow.",
     },
   },
   {

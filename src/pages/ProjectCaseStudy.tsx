@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
-import type { ReactNode } from "react";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -15,27 +14,9 @@ import {
   FiUser,
 } from "react-icons/fi";
 import SmartImage from "../components/SmartImage";
-import SimulationFrame from "../components/simulations/SimulationFrame";
-import LarSimulator from "../components/simulations/LarSimulator";
 import { findProject, projects, type CaseStudy, type ChallengeStory, type ImageSource, type SlideLink } from "../data/projects";
 import { findWorkRole, workRoles } from "../data/work";
 import { usePageTitle } from "../utils/usePageTitle";
-
-// Simulations that run inline on a case study page.
-const liveSimulations: Record<
-  NonNullable<CaseStudy["liveSimulation"]>,
-  { eyebrow: string; title: string; intro: string; frameTitle: string; whatThisShows: string; demo: ReactNode }
-> = {
-  lar: {
-    eyebrow: "See it run",
-    title: "An agent should never have more power than the person it works for.",
-    intro: "Give two agents the same task. One runs on the person's full access. The other runs under LAR. Watch the difference.",
-    frameTitle: "LAR Governance Simulator",
-    whatThisShows:
-      "How Lock, Attribute and Require stop an agent from taking a high-risk action on its own, and leave a clear record of who approved what.",
-    demo: <LarSimulator />,
-  },
-};
 
 interface UnifiedItem {
   slug: string;
@@ -271,14 +252,6 @@ const ProjectCaseStudy = () => {
                 <FiMonitor aria-hidden="true" /> {deck.label}
               </a>
             ))}
-            {caseStudy.simulation && (
-              <Link
-                to={caseStudy.simulation.to}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-700 text-white text-xs font-bold uppercase tracking-widest hover:bg-amber-600 transition-colors shadow-sm"
-              >
-                {caseStudy.simulation.label} <FiArrowRight aria-hidden="true" />
-              </Link>
-            )}
           </div>
         </header>
 
@@ -340,28 +313,6 @@ const ProjectCaseStudy = () => {
           ))}
 
         </div>
-
-          {/* INLINE SIMULATION (e.g. LAR Simulator) */}
-          {caseStudy.liveSimulation && (() => {
-            const sim = liveSimulations[caseStudy.liveSimulation];
-            return (
-              <section aria-labelledby="see-it-run" className="pt-6 border-t border-stone-200 dark:border-stone-800">
-                <h2
-                  id="see-it-run"
-                  className="text-[10px] uppercase tracking-[0.3em] text-stone-500 dark:text-stone-400 mb-4 font-bold"
-                >
-                  {sim.eyebrow}
-                </h2>
-                <p className="text-2xl md:text-3xl leading-tight tracking-tight font-bold text-stone-900 dark:text-white mb-4">
-                  {sim.title}
-                </p>
-                <p className="text-base text-stone-600 dark:text-stone-400 leading-relaxed mb-8">{sim.intro}</p>
-                <SimulationFrame id={`${item.slug}-simulation`} title={sim.frameTitle} whatThisShows={sim.whatThisShows}>
-                  {sim.demo}
-                </SimulationFrame>
-              </section>
-            );
-          })()}
 
         {/* BOTTOM PAGINATION: NEXT / PREVIOUS STORIES */}
         <nav

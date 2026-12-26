@@ -56,6 +56,8 @@ export interface TalkStoryDetail {
 }
 
 export interface Talk {
+  // The page address: /speaking/<slug>.
+  slug: string;
   title: string;
   event: string;
   date?: string;
@@ -65,13 +67,14 @@ export interface Talk {
   image?: ImageSource[];
   // The LinkedIn or X post about the talk.
   link?: string;
-  // The slide deck shown in the talk's detail view.
+  // The slide deck linked from the talk's page.
   slides?: string;
   story?: TalkStoryDetail;
 }
 
 export const talks: Talk[] = [
   {
+    slug: "lar-llmday-london",
     title: "Your Agent Left the Laptop Open. LAR Closes It",
     event: "Large Language Models, AI and ML Conference London (LLMday London)",
     format: "Talk",
@@ -94,10 +97,11 @@ export const talks: Talk[] = [
       reflectionOrTakeaway:
         "“The best part of a talk is not the 30 minutes on stage. It is the hour after, in the hallway, when other engineers say they have the same problem and thought they were the only ones. That is why I speak.”",
       caseStudyUrl: "/projects/lar-framework",
-      caseStudyLabel: "See the LAR case study and simulator",
+      caseStudyLabel: "See the LAR case study",
     },
   },
   {
+    slug: "bitwise-in-the-browser",
     title: "Bitwise in the Browser: The Superpower You've Been Ignoring",
     event: "JSMonthly",
     format: "Talk",
@@ -119,6 +123,7 @@ export const talks: Talk[] = [
     },
   },
   {
+    slug: "dtx-london-agent-panel",
     title: "Moderator: From vibe to value: Engineering in an agent-driven world",
     event: "DTX London 2026",
     date: "14 October 2026",
@@ -137,6 +142,7 @@ export const talks: Talk[] = [
     },
   },
   {
+    slug: "why-traditional-debugging-fails",
     title: "Why traditional debugging fails",
     event: "DevFest (Google Developer Group)",
     format: "Speaking",
@@ -157,6 +163,7 @@ export const talks: Talk[] = [
     },
   },
   {
+    slug: "web2-to-web3",
     title: "From Web2 to Web3: Onboarding a Million Developers Using web3.js",
     event: "Web3 Lagos Conference 2024",
     format: "Talk",
@@ -183,6 +190,7 @@ export const talks: Talk[] = [
     },
   },
   {
+    slug: "engagement-in-web3",
     title: "Engagement in Web3: How Marketing and Community Building Intersect",
     event: "Web3 Global Conference, Africa Edition 2024",
     format: "Panel",
@@ -205,6 +213,7 @@ export const talks: Talk[] = [
     },
   },
   {
+    slug: "multicall-plugin",
     title: "The Multicall Plugin",
     event: "Web3.js African Tour",
     format: "Talk",
