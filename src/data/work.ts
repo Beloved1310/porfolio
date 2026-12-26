@@ -247,8 +247,13 @@ export const hackathons: Hackathon[] = [
     title: "Web3 community hackathons",
     role: "Judged",
     text: "I judged web3 community hackathons.",
-    images: [],
-    link: { label: "Read about it", href: "#", placeholder: true },
+    images: [
+      {
+        src: "/optimized/web3-community-multicall.jpg",
+        alt: "Adefisayo Adejumo explaining the Multicall plugin to web3 developers",
+      },
+    ],
+    link: { label: "View the slides", href: "https://canva.link/gcqi6pcto6u2c6b" },
   },
   {
     title: "Women Techsters Fellowship",
