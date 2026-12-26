@@ -9,6 +9,7 @@ import {
   FiTwitter,
 } from "react-icons/fi";
 import CommunityLeadership from "./Community";
+import AccentList from "../components/AccentList";
 import HeroStoryCard from "../components/HeroStoryCard";
 import { AlbumCover } from "../components/album/AlbumPages";
 import { site } from "../data/site";
@@ -224,11 +225,13 @@ const Home = () => {
                 </h3>
                 <div className="mb-8 max-w-xl space-y-5 text-base sm:text-lg leading-relaxed text-stone-700 dark:text-stone-300">
                   <p>Every talk is personal. I do not give product pitches or pretend it was easy. I talk about:</p>
-                  <ul className="space-y-2.5 border-l-2 border-amber-500 pl-5">
-                    <li>Systems that broke under unexpected scale</li>
-                    <li>Architecture mistakes we made</li>
-                    <li>Solutions that worked in production</li>
-                  </ul>
+                  <AccentList
+                    items={[
+                      "Systems that broke under unexpected scale",
+                      "Architecture mistakes we made",
+                      "Solutions that worked in production",
+                    ]}
+                  />
                   <p>It is always an honest conversation with fellow builders.</p>
                 </div>
 

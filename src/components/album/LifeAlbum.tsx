@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FiBookmark, FiCamera, FiChevronLeft, FiChevronRight, FiFeather, FiVolume2, FiVolumeX } from "react-icons/fi";
+import { FiBookmark, FiCamera, FiChevronLeft, FiChevronRight, FiFeather } from "react-icons/fi";
 import { chapters } from "../../data/album";
 import { AlbumCover, BackCover, ContentsPage, FinalPage, PhotoPage, ProloguePage, StoryPage } from "./AlbumPages";
 import { AlbumContext, chapterPhotoPage, hasIllustrations } from "./albumContext";
@@ -38,45 +38,17 @@ const useIsWide = () => {
   return wide;
 };
 
-// A short burst of filtered noise that sounds like paper; no audio file needed.
-const usePageSound = (enabled: boolean) => {
-  const ctxRef = useRef<AudioContext | null>(null);
-  return () => {
-    if (!enabled) return;
-    try {
-      const ctx = (ctxRef.current ??= new AudioContext());
-      const length = Math.floor(ctx.sampleRate * 0.28);
-      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2);
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.value = 2200;
-      const gain = ctx.createGain();
-      gain.gain.value = 0.25;
-      source.connect(filter).connect(gain).connect(ctx.destination);
-      source.start();
-    } catch {
-      // Audio is a nice extra; ignore browsers that block it.
-    }
-  };
-};
-
 interface Flip {
   from: number;
   to: number;
 }
 
 interface BookSettings {
-  soundOn: boolean;
-  setSoundOn: (v: boolean) => void;
   anime: boolean;
   setAnime: (v: boolean) => void;
 }
 
-const BookControls = ({ index, go, soundOn, setSoundOn, anime, setAnime }: BookSettings & {
+const BookControls = ({ index, go, anime, setAnime }: BookSettings & {
   index: number;
   go: (to: number) => void;
 }) => {
@@ -149,16 +121,6 @@ const BookControls = ({ index, go, soundOn, setSoundOn, anime, setAnime }: BookS
         {anime ? "Show real photos" : "Show illustrated"}
       </button>
       )}
-
-      <button
-        type="button"
-        onClick={() => setSoundOn(!soundOn)}
-        aria-pressed={soundOn}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-widest text-stone-600 dark:text-stone-400"
-      >
-        {soundOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}
-        Page sound {soundOn ? "on" : "off"}
-      </button>
     </div>
   );
 };
@@ -173,15 +135,12 @@ const Face = ({ children, back = false }: { children: ReactNode; back?: boolean 
 );
 
 const WideBook = (settings: BookSettings) => {
-  const { soundOn } = settings;
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [flip, setFlip] = useState<Flip | null>(null);
-  const playSound = usePageSound(soundOn);
 
   const go = (to: number) => {
     if (flip || to < 0 || to > LAST || to === index) return;
-    playSound();
     if (reduceMotion) setIndex(to);
     else setFlip({ from: index, to });
   };
@@ -293,14 +252,11 @@ const WideBook = (settings: BookSettings) => {
 
 // On phones, each chapter is one swipeable page instead of a two-page spread.
 const NarrowBook = (settings: BookSettings) => {
-  const { soundOn } = settings;
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
-  const playSound = usePageSound(soundOn);
 
   const go = (to: number) => {
     if (to < 0 || to > LAST || to === index) return;
-    playSound();
     setIndex(to);
   };
 
@@ -370,9 +326,8 @@ const NarrowBook = (settings: BookSettings) => {
 
 const LifeAlbum = () => {
   const wide = useIsWide();
-  const [soundOn, setSoundOn] = useState(false);
   const [anime, setAnime] = useState(false);
-  const settings = { soundOn, setSoundOn, anime, setAnime };
+  const settings = { anime, setAnime };
   return wide ? <WideBook {...settings} /> : <NarrowBook {...settings} />;
 };
 

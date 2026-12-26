@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
+import AccentList from "../components/AccentList";
 import ShowcaseCard from "../components/ShowcaseCard";
 import RelatedLinks from "../components/RelatedLinks";
 import PageHeader from "../components/PageHeader";
@@ -15,18 +16,9 @@ type TabId = "work" | "ai" | "backend" | "frontend" | "research" | "hackathons" 
 const hackathonSteps = ["Frame the problem", "Split the work", "Ship something real before the clock runs out"];
 
 const HackathonIntro = () => (
-  <div className="max-w-4xl text-base md:text-lg leading-relaxed text-stone-700 dark:text-stone-300">
+  <div className="max-w-2xl text-base md:text-lg leading-relaxed text-stone-700 dark:text-stone-300">
     <p>Hackathons are the job in fast-forward.</p>
-    <ol className="my-6 grid gap-5 sm:grid-cols-3 sm:gap-6">
-      {hackathonSteps.map((step, i) => (
-        <li key={step} className="flex gap-3 border-l-2 border-amber-500 pl-4 sm:block sm:border-l-0 sm:border-t-2 sm:pl-0 sm:pt-4">
-          <span aria-hidden="true" className="font-bold text-amber-700 dark:text-amber-400 sm:mb-1 sm:block">
-            {i + 1}
-          </span>
-          <span className="font-semibold leading-snug text-stone-900 dark:text-white">{step}</span>
-        </li>
-      ))}
-    </ol>
+    <AccentList items={hackathonSteps} className="my-5" />
     <p>I have been on every side of the table.</p>
   </div>
 );
@@ -92,7 +84,8 @@ const TabPanel = ({ tab }: { tab: TabId }) => {
               ...(role.liveUrl ? [{ label: role.liveLabel ?? "Visit site", href: role.liveUrl }] : []),
             ]}
           >
-            <p>{role.summary}</p>
+            <p>{role.card.intro}</p>
+            <AccentList items={role.card.points} className="mt-4" />
           </ShowcaseCard>
         ))}
       </div>
@@ -119,9 +112,9 @@ const TabPanel = ({ tab }: { tab: TabId }) => {
       <>
         <div className={grid}>
           {publications.map((p) => (
-            <ShowcaseCard key={p.title} images={[]} title={p.title} eyebrow={p.status} meta={p.venue} links={p.link.placeholder ? [] : [p.link]}>
-              {p.authors && <p className="mb-2">{p.authors}</p>}
-              {p.contribution && <p className="text-stone-800 dark:text-stone-200">{p.contribution}</p>}
+            <ShowcaseCard key={p.title} media={false} images={[]} title={p.title} eyebrow={p.status} meta={p.venue} links={p.link.placeholder ? [] : [p.link]}>
+              {p.authors && <p className="mb-3 text-sm text-stone-600 dark:text-stone-400">{p.authors}</p>}
+              {p.contribution && <p>{p.contribution}</p>}
             </ShowcaseCard>
           ))}
         </div>
@@ -168,6 +161,7 @@ const TabPanel = ({ tab }: { tab: TabId }) => {
       {openSource.map((o) => (
         <ShowcaseCard
           key={o.url}
+          media={false}
           images={[]}
           title={o.title}
           eyebrow={o.repo}

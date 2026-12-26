@@ -11,13 +11,10 @@ export const ImagePlaceholder = ({ label }: { label: string }) => (
       aria-hidden="true"
       className="absolute inset-0 opacity-60 dark:opacity-30 [background-image:linear-gradient(to_right,rgb(214_211_209/0.6)_1px,transparent_1px),linear-gradient(to_bottom,rgb(214_211_209/0.6)_1px,transparent_1px)] [background-size:28px_28px]"
     />
-    <div className="relative flex h-full flex-col justify-between p-5">
-      <span className="self-start rounded-full border border-stone-300 dark:border-stone-600 bg-white/70 dark:bg-stone-900/60 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400">
-        Preview
-      </span>
+    <div className="relative flex h-full flex-col justify-end p-6">
       <span
         aria-hidden="true"
-        className="text-3xl md:text-4xl font-black tracking-tighter leading-none text-stone-300 dark:text-stone-600 line-clamp-2"
+        className="text-3xl md:text-4xl font-black tracking-tighter leading-tight text-stone-400 dark:text-stone-500 line-clamp-2"
       >
         {label}
       </span>
@@ -56,10 +53,10 @@ export const CardLinkButton = ({ link, primary = false }: { link: CardLink; prim
     return (
       <Link
         to={link.href}
-        className={`group/btn inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200 select-none ${
+        className={`group/btn inline-flex min-h-11 items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold transition-colors duration-200 select-none ${
           primary
-            ? "bg-amber-700 text-white dark:bg-amber-500 dark:text-stone-950 hover:bg-amber-800 dark:hover:bg-amber-400"
-            : "border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 hover:border-amber-600 hover:text-amber-800 dark:hover:text-amber-300"
+            ? "px-5 bg-amber-700 text-white dark:bg-amber-500 dark:text-stone-950 hover:bg-amber-800 dark:hover:bg-amber-400"
+            : "px-1 text-stone-700 dark:text-stone-300 underline decoration-stone-300 dark:decoration-stone-600 underline-offset-4 hover:text-amber-800 dark:hover:text-amber-300 hover:decoration-amber-500"
         }`}
       >
         <span>{link.label}</span>
@@ -76,10 +73,10 @@ export const CardLinkButton = ({ link, primary = false }: { link: CardLink; prim
       href={link.href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group/btn inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-200 select-none ${
+      className={`group/btn inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full py-2.5 text-sm font-semibold transition-colors duration-200 select-none ${
         primary
-          ? "bg-amber-700 text-white dark:bg-amber-500 dark:text-stone-950 hover:bg-amber-800 dark:hover:bg-amber-400"
-          : "border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:border-amber-600 hover:text-amber-800 dark:hover:text-amber-300"
+          ? "px-5 bg-amber-700 text-white dark:bg-amber-500 dark:text-stone-950 hover:bg-amber-800 dark:hover:bg-amber-400"
+          : "px-1 text-stone-700 dark:text-stone-300 underline decoration-stone-300 dark:decoration-stone-600 underline-offset-4 hover:text-amber-800 dark:hover:text-amber-300 hover:decoration-amber-500"
       }`}
     >
       <span>{link.label}</span>
@@ -103,6 +100,8 @@ interface ShowcaseCardProps {
   aspect?: string;
   highlight?: string;
   detailUrl?: string;
+  // Set to false where no card in the grid has a photo, such as research papers.
+  media?: boolean;
 }
 
 const ShowcaseCard = ({
@@ -115,6 +114,7 @@ const ShowcaseCard = ({
   aspect = "aspect-[4/3] sm:aspect-[16/10]",
   highlight,
   detailUrl,
+  media = true,
 }: ShowcaseCardProps) => {
   // Keep the card itself non-interactive; its image, title and actions are links.
   const effectiveDetailUrl = detailUrl || links?.find((l) => l.internal)?.href;
@@ -131,31 +131,33 @@ const ShowcaseCard = ({
           : "border border-stone-200 dark:border-stone-800 hover:border-amber-500/70 dark:hover:border-amber-500/50"
       }`}
     >
-      <div
-        className={`relative ${aspect} overflow-hidden border-b border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950`}
-      >
-        {effectiveDetailUrl ? (
-          <Link to={effectiveDetailUrl} tabIndex={-1} aria-hidden="true" className="block h-full w-full">
+      {media && (
+        <div
+          className={`relative ${aspect} overflow-hidden border-b border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950`}
+        >
+          {effectiveDetailUrl ? (
+            <Link to={effectiveDetailUrl} tabIndex={-1} aria-hidden="true" className="block h-full w-full">
+              <CardMedia images={images} label={title} />
+            </Link>
+          ) : (
             <CardMedia images={images} label={title} />
-          </Link>
-        ) : (
-          <CardMedia images={images} label={title} />
-        )}
-        {highlight && (
-          <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-amber-400 px-3.5 py-1.5 text-[11px] font-black uppercase tracking-widest text-stone-900 shadow-lg">
-            <FiAward aria-hidden="true" /> {highlight}
-          </span>
-        )}
-      </div>
+          )}
+          {highlight && (
+            <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-amber-400 px-3.5 py-1.5 text-[11px] font-black uppercase tracking-widest text-stone-900 shadow-lg">
+              <FiAward aria-hidden="true" /> {highlight}
+            </span>
+          )}
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col p-6 md:p-7">
         {eyebrow && (
-          <p className="mb-2 text-xs font-semibold tracking-wide text-amber-800 dark:text-amber-300">
+          <p className="mb-2 text-sm font-semibold text-amber-800 dark:text-amber-300">
             {eyebrow}
           </p>
         )}
 
-        <h3 className="text-xl md:text-2xl font-semibold tracking-tight leading-snug text-stone-900 dark:text-white group-hover:text-amber-800 dark:group-hover:text-amber-300 transition-colors">
+        <h3 className="text-xl md:text-[1.375rem] font-bold tracking-tight leading-snug text-balance text-stone-900 dark:text-white group-hover:text-amber-800 dark:group-hover:text-amber-300 transition-colors">
           {effectiveDetailUrl ? (
             <Link to={effectiveDetailUrl} className="focus:outline-none">
               {title}
@@ -166,20 +168,20 @@ const ShowcaseCard = ({
         </h3>
 
         {meta && (
-          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
             {meta}
           </p>
         )}
 
         {children && (
-          <div className="mt-4 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+          <div className="mt-4 mb-6 text-[15px] leading-relaxed text-stone-700 dark:text-stone-300">
             {children}
           </div>
         )}
 
         {/* Clean, high-UI/UX button toolbar (skills removed from card and moved to details page) */}
         {links && links.length > 0 && (
-          <div className="mt-auto pt-5 border-t border-stone-100 dark:border-stone-800/80 flex flex-wrap items-center gap-2.5">
+          <div className="mt-auto pt-4 border-t border-stone-200 dark:border-stone-800 flex flex-wrap items-center gap-x-5 gap-y-1">
             {links.map((l, i) => (
               <CardLinkButton key={l.label + l.href} link={l} primary={i === 0} />
             ))}

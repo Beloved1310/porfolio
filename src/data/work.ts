@@ -16,6 +16,8 @@ export interface WorkRole {
   role: string;
   period: string;
   summary: string;
+  // The same facts as the summary, laid out for the card on the Work tab.
+  card: { intro: string; points: string[] };
   technologies: string[];
   images: ImageSource[];
   link: CardLink;
@@ -33,6 +35,14 @@ export const workRoles: WorkRole[] = [
     period: "March 2024 to January 2025",
     summary:
       "Full-stack work on Prayer Bud (prayerbud.co.uk). I built admin dashboards, linked the PostgreSQL database to the app with tRPC and Prisma, and added Firebase reminders for scheduled prayer sessions.",
+    card: {
+      intro: "Full-stack work on Prayer Bud (prayerbud.co.uk).",
+      points: [
+        "Built admin dashboards",
+        "Linked the PostgreSQL database to the app with tRPC and Prisma",
+        "Added Firebase reminders for scheduled prayer sessions",
+      ],
+    },
     technologies: [
       "Next.js",
       "TypeScript",
@@ -107,6 +117,13 @@ export const workRoles: WorkRole[] = [
     period: "February 2023 to March 2024",
     summary:
       "Fintech for African businesses. I built the QuickBooks sync and redesigned company sign-up, with clearer error messages and saved progress.",
+    card: {
+      intro: "Fintech for African businesses.",
+      points: [
+        "Built the QuickBooks sync",
+        "Redesigned company sign-up, with clearer error messages and saved progress",
+      ],
+    },
     technologies: ["TypeScript", "Node.js", "React", "MySQL", "MongoDB", "AWS SQS", "Express", "Tailwind CSS"],
     images: [
       {
@@ -153,6 +170,13 @@ export const workRoles: WorkRole[] = [
     period: "January 2022 to February 2023",
     summary:
       "Regtech that watches payments for financial crime. I built transaction checking services in TypeScript and NestJS, and worked on their Docker deployment and tests.",
+    card: {
+      intro: "Regtech that watches payments for financial crime.",
+      points: [
+        "Built transaction checking services in TypeScript and NestJS",
+        "Worked on their Docker deployment and tests",
+      ],
+    },
     technologies: ["TypeScript", "Node.js", "NestJS", "Docker", "Kubernetes", "Jest", "AWS", "PostgreSQL"],
     images: [
       {
