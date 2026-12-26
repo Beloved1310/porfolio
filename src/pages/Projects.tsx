@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
@@ -11,18 +12,36 @@ import { usePageTitle } from "../utils/usePageTitle";
 
 type TabId = "work" | "ai" | "backend" | "frontend" | "research" | "hackathons" | "open-source";
 
-const tabs: { id: TabId; label: string; heading: string; intro?: string }[] = [
+const hackathonSteps = ["Frame the problem", "Split the work", "Ship something real before the clock runs out"];
+
+const HackathonIntro = () => (
+  <div className="max-w-4xl text-base md:text-lg leading-relaxed text-stone-700 dark:text-stone-300">
+    <p>Hackathons are the job in fast-forward.</p>
+    <ol className="my-6 grid gap-5 sm:grid-cols-3 sm:gap-6">
+      {hackathonSteps.map((step, i) => (
+        <li key={step} className="flex gap-3 border-l-2 border-amber-500 pl-4 sm:block sm:border-l-0 sm:border-t-2 sm:pl-0 sm:pt-4">
+          <span aria-hidden="true" className="font-bold text-amber-700 dark:text-amber-400 sm:mb-1 sm:block">
+            {i + 1}
+          </span>
+          <span className="font-semibold leading-snug text-stone-900 dark:text-white">{step}</span>
+        </li>
+      ))}
+    </ol>
+    <p>I have been on every side of the table.</p>
+  </div>
+);
+
+const tabs: { id: TabId; label: string; heading: string; intro?: ReactNode }[] = [
   { id: "work", label: "Work", heading: "Where I have worked, and what I built there." },
   { id: "ai", label: "AI", heading: "Agents and pipelines that keep a person in charge." },
   { id: "backend", label: "Backend", heading: "APIs, services and data that has to be right." },
   { id: "frontend", label: "Frontend", heading: "Interfaces people use, wired to real systems." },
-  { id: "research", label: "Research", heading: "Papers I have written or co-written, and what I brought to them." },
+  { id: "research", label: "Research", heading: "Papers and articles I have written or co-written." },
   {
     id: "hackathons",
     label: "Hackathons",
     heading: "Give me a deadline, a team and a problem nobody has framed yet.",
-    intro:
-      "Hackathons are the job in fast-forward. Frame the problem, split the work, ship something real before the clock runs out. I have been on every side of the table.",
+    intro: <HackathonIntro />,
   },
   { id: "open-source", label: "Open source", heading: "Contributions in public." },
 ];
@@ -224,9 +243,7 @@ const Projects = () => {
             <p className="text-balance text-2xl md:text-4xl leading-tight tracking-tight font-bold text-stone-900 dark:text-white max-w-3xl mb-4">
               {activeTab.heading}
             </p>
-            {activeTab.intro && (
-              <p className="text-base md:text-lg text-stone-600 dark:text-stone-400 leading-relaxed max-w-2xl">{activeTab.intro}</p>
-            )}
+            {activeTab.intro}
             <div className="mt-10">
               <TabPanel tab={active} />
             </div>

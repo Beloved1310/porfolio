@@ -2,9 +2,10 @@ import { Link } from "react-router-dom";
 import {
   FiArrowLeft,
   FiArrowRight,
+  FiArrowUpRight,
   FiBookOpen,
 } from "react-icons/fi";
-import { talks } from "../data/research";
+import { liveSeries, talks } from "../data/research";
 import SmartImage from "../components/SmartImage";
 import { usePageTitle } from "../utils/usePageTitle";
 import RelatedLinks from "../components/RelatedLinks";
@@ -45,59 +46,59 @@ const Research = () => {
 
         {/* PHOTO-FIRST TALKS GALLERY: HORIZONTALLY BIGGER WITH VARIED DIMENSIONS */}
         <section aria-label="Speaking Engagements" className="space-y-12 mb-24">
-          {/* 1. HERO TALK: LLMday London - Wide Panoramic Showcase */}
-          {talks[0] && (
-            <div className="rounded-3xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 overflow-hidden shadow-sm hover:border-amber-500/50 transition-all">
-              {/* Full LLMday Photo */}
-              <Link
-                to={`/speaking/${talks[0].slug}`}
-                className="relative block w-full overflow-hidden bg-stone-100 dark:bg-stone-800 group"
-              >
-                {talks[0].image ? (
-                  <SmartImage
-                    sources={talks[0].image}
-                    wrapperClassName="w-full"
-                    className="block h-auto max-h-[75vh] w-full object-contain"
-                  />
-                ) : (
-                  <img
-                    src="/ayo-speaking-llmday.jpg"
-                    alt={talks[0].title}
-                    className="block h-auto max-h-[75vh] w-full object-contain"
-                  />
-                )}
-                <div className="absolute top-4 left-4 sm:top-6 sm:left-6">
-                  <span className="px-3 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-black/75 backdrop-blur-md text-amber-300 border border-white/10 shadow-sm">
-                    {talks[0].event}
-                  </span>
+          {/* 1. PAIR: live series (7 cols, square poster) & LLMday London (5 cols, portrait photo) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 rounded-3xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 overflow-hidden shadow-sm hover:border-amber-500/50 transition-all">
+              <SmartImage sources={liveSeries.image} eager wrapperClassName="w-full" className="block h-auto w-full" />
+              <div className="p-6 sm:p-7">
+                <p className="mb-1 text-sm font-semibold text-amber-800 dark:text-amber-300">{liveSeries.meta}</p>
+                <h2 className="text-xl sm:text-2xl font-bold text-stone-950 dark:text-white mb-2 leading-snug">
+                  {liveSeries.title}
+                </h2>
+                <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-6">{liveSeries.brief}</p>
+                <div className="flex flex-wrap gap-3">
+                  {liveSeries.links.map((link) => (
+                    <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={storyButtonClass}>
+                      {link.label} <FiArrowUpRight aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  ))}
                 </div>
-              </Link>
-
-              {/* Concise Talk Details & CTA Button */}
-              <div className="p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div className="max-w-3xl">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 block mb-1">
-                    Talk · London
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-stone-950 dark:text-white mb-2">
-                    &ldquo;{talks[0].title}&rdquo;
-                  </h2>
-                  <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
-                    {talks[0].brief}
-                  </p>
-                </div>
-
-                <Link
-                  to={`/speaking/${talks[0].slug}`}
-                  className={storyButtonClass}
-                >
-                  <FiBookOpen className="text-amber-700 dark:text-amber-400" aria-hidden="true" />
-                  <span>Read Talk Story</span>
-                  <FiArrowRight className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </Link>
               </div>
             </div>
-          )}
+
+            {talks[0] && (
+              <div className="lg:col-span-5 rounded-3xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 overflow-hidden shadow-sm hover:border-amber-500/50 transition-all">
+                <Link
+                  to={`/speaking/${talks[0].slug}`}
+                  className="relative block w-full overflow-hidden bg-stone-100 dark:bg-stone-800 group"
+                >
+                  {talks[0].image && (
+                    <SmartImage sources={talks[0].image} wrapperClassName="w-full" className="block h-auto w-full" />
+                  )}
+                  <div className="absolute top-4 left-4">
+                    <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-black/75 backdrop-blur-md text-amber-300 border border-white/10">
+                      LLMday London
+                    </span>
+                  </div>
+                </Link>
+                <div className="p-6 sm:p-7">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 block mb-1">
+                    {talks[0].format} · London
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-bold text-stone-950 dark:text-white mb-2 leading-snug">
+                    {talks[0].title}
+                  </h2>
+                  <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-normal mb-6">{talks[0].brief}</p>
+                  <Link to={`/speaking/${talks[0].slug}`} className={storyButtonClass}>
+                    <FiBookOpen className="text-amber-700 dark:text-amber-400" aria-hidden="true" />
+                    <span>Read Talk Story</span>
+                    <FiArrowRight className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* 2. ASYMMETRICAL PAIR: Talk 1 (Bitwise - 7 Cols, 16:9) & Talk 2 (DTX Panel - 5 Cols, 4:3) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

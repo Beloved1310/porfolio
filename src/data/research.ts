@@ -12,6 +12,17 @@ export interface Publication {
 
 export const publications: Publication[] = [
   {
+    title: "From developer to AI engineer: what makes AI engineering different?",
+    venue: "BCS, The Chartered Institute for IT · 18 December 2026",
+    status: "Article",
+    contribution:
+      "I wrote about what changes when you build around a model that does not always behave the same way, and why software engineering still matters. It also covers LAR and keeping agents under control.",
+    link: {
+      label: "Read the article",
+      href: "https://www.bcs.org/articles-opinion-and-research/from-developer-to-ai-engineer-what-makes-ai-engineering-different/",
+    },
+  },
+  {
     title:
       "CausalAgentBench: Reliability-Aware Benchmarking of Causal Reasoning, Coordination and Explainability in Multi-Agent Consumer Intelligence",
     authors:
@@ -236,3 +247,20 @@ export const talks: Talk[] = [
     },
   },
 ];
+
+// The live series I am running now, shown as a card on the speaking page.
+export const liveSeries = {
+  title: "From Developer to AI Engineer",
+  meta: "Live series · GDG Cloud Port Harcourt · Online · December 2026 to April 2027",
+  brief:
+    "Ten hands-on sessions for developers. I lead a free session every two weeks. Each one takes an idea in AI, links it to the software engineering you already know, and ends with something you have built. We go from LLM APIs to search, production and agents.",
+  image: [
+    { src: "/ai-engineer-series.jpg", alt: "Poster for From Developer to AI Engineer, a biweekly live series with Adefisayo Adejumo as speaker, starting 5 December 2026" },
+  ] as ImageSource[],
+  links: [
+    {
+      label: "Join the series",
+      href: "https://gdg.community.dev/events/details/google-gdg-cloud-port-harcourt-presents-from-developer-to-ai-engineer-biweekly-live-developer-series-2026-12-05/",
+    },
+  ] as CardLink[],
+};
