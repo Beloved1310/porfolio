@@ -31,15 +31,16 @@ const Research = () => {
 
         {/* Narrative Intro */}
         <header className="mb-14 max-w-3xl">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-400 block mb-3">
-            Sharing with communities
-          </span>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.1] text-stone-950 dark:text-white mb-6">
-            I speak to share what I have learned, the mistakes I made and how I fixed them. Every talk is personal.
+          <p className="mb-3 text-sm font-semibold text-amber-800 dark:text-amber-300">Sharing with communities</p>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight text-stone-950 dark:text-white mb-6 text-balance">
+            I speak about what went wrong and how I fixed it.
           </h1>
-          <p className="text-base sm:text-lg text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
-            I don&apos;t get on stage to deliver scripted product pitches or pretend everything was easy. I speak to open-source the real engineering hurdles: the systems that broke under unexpected scale, the architectural mistakes we made, and the hard-won solutions that actually worked in production. Every time I hold a microphone, it&apos;s an honest conversation with fellow builders.
-          </p>
+          <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-stone-700 dark:text-stone-300">
+            <p>
+              Every talk is personal. I share the systems that broke, the mistakes we made and the fixes that worked in production.
+            </p>
+            <p>No product pitches. Just an honest conversation with other engineers.</p>
+          </div>
         </header>
 
         {/* PHOTO-FIRST TALKS GALLERY: HORIZONTALLY BIGGER WITH VARIED DIMENSIONS */}
