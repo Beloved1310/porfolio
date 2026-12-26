@@ -501,33 +501,6 @@ export const projects: Project[] = [
         "A live ServiceNow community site for sharing code, discussion and working together.",
     },
   },
-  {
-    slug: "shefi-solana",
-    title: "Solana Smart Contract & DeFi Tracker",
-    summary:
-      "A DeFi and token tracker for Solana, built during the SheFi fellowship. It connects to your wallet and updates live.",
-    images: [],
-    technologies: ["Solana", "Web3.js", "Rust", "React", "TypeScript", "Tailwind CSS"],
-    categories: ["Backend", "Frontend"],
-    caseStudy: {
-      role: "Web3 engineer. I built the wallet connection, the token balance tracker and the live transaction updates.",
-      problem:
-        "On Solana, an app needs to show wallet and account changes as they happen, without the user refreshing.",
-      challenges: [
-        {
-          title: "Keeping up with fast transactions",
-          problem:
-            "Checking for changes over and over can leave balances out of date.",
-          engineeringDecision:
-            "I subscribed directly to Solana's live WebSocket feed to hear about balance changes as they happen.",
-          impact:
-            "Users see the change as soon as a transaction is confirmed.",
-        },
-      ],
-      impact:
-        "A DeFi tracker that connects a wallet and shows account and transaction updates live.",
-    },
-  },
 ];
 
 export const findProject = (slug: string) => projects.find((p) => p.slug === slug);

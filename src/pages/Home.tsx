@@ -64,7 +64,7 @@ const Home = () => {
                   Ayo<span className="text-amber-700 dark:text-amber-400">.</span>
                 </h1>
                 <p className="text-sm sm:text-base font-medium text-amber-900 dark:text-amber-200 mb-6 sm:mb-8">
-                  Software engineer · AI systems · Former teacher
+                  Software engineer · AI systems · Educator
                 </p>
               </div>
 
@@ -216,15 +216,21 @@ const Home = () => {
 
               {/* Text Narrative & CTA */}
               <div className="lg:col-span-7 order-1 lg:order-2">
-                <h2 className="text-[10px] uppercase tracking-[0.3em] text-stone-500 dark:text-stone-400 mb-4 font-bold flex items-center gap-3">
-                  <span className="w-8 h-px bg-stone-300 dark:bg-stone-700" />- SHARING WITH COMMUNITIES
+                <h2 className="mb-3 text-sm font-semibold text-amber-800 dark:text-amber-300">
+                  Sharing with communities
                 </h2>
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-[1.15] text-stone-950 dark:text-white mb-5 text-balance">
-                  I speak to share what I have learned, the mistakes I made and how I fixed them. Every talk is personal.
+                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight leading-snug text-stone-950 dark:text-white mb-5 text-balance">
+                  I speak to share what I have learned, the mistakes I made and how I fixed them.
                 </h3>
-                <p className="text-base sm:text-lg text-stone-600 dark:text-stone-300 leading-relaxed font-normal mb-8">
-                  I don&apos;t get on stage to deliver scripted product pitches or pretend everything was easy. I speak to open-source the real engineering hurdles: the systems that broke under unexpected scale, the architectural mistakes we made, and the hard-won solutions that actually worked in production. Every time I hold a microphone, it&apos;s an honest conversation with fellow builders.
-                </p>
+                <div className="mb-8 max-w-xl space-y-5 text-base sm:text-lg leading-relaxed text-stone-700 dark:text-stone-300">
+                  <p>Every talk is personal. I do not give product pitches or pretend it was easy. I talk about:</p>
+                  <ul className="space-y-2.5 border-l-2 border-amber-500 pl-5">
+                    <li>Systems that broke under unexpected scale</li>
+                    <li>Architecture mistakes we made</li>
+                    <li>Solutions that worked in production</li>
+                  </ul>
+                  <p>It is always an honest conversation with fellow builders.</p>
+                </div>
 
                 <Link
                   to="/speaking"
