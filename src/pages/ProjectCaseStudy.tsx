@@ -2,18 +2,15 @@ import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   FiArrowLeft,
-  FiArrowRight,
   FiArrowUpRight,
   FiAward,
-  FiClock,
   FiExternalLink,
   FiGithub,
-  FiLayers,
   FiMonitor,
-  FiTrendingUp,
-  FiUser,
 } from "react-icons/fi";
+import AccentList from "../components/AccentList";
 import SmartImage from "../components/SmartImage";
+import { StoryDetails, StoryHighlight, StoryPagination, StorySection, StoryTitle } from "../components/StoryLayout";
 import { findProject, projects, type CaseStudy, type ChallengeStory, type ImageSource, type SlideLink } from "../data/projects";
 import { findWorkRole, workRoles } from "../data/work";
 import { usePageTitle } from "../utils/usePageTitle";
@@ -26,6 +23,8 @@ interface UnifiedItem {
   role: string;
   period?: string;
   summary: string;
+  // Work roles only: the summary laid out as a line and a list.
+  card?: { intro: string; points: string[] };
   images: ImageSource[];
   technologies: string[];
   categories: string[];
@@ -74,9 +73,10 @@ const ProjectCaseStudy = () => {
             ? "Prayer Bud: Admin Activity and Community Platform"
             : `${work.company}: ${work.role}`,
         company: work.company,
-        role: work.caseStudy.role || work.role,
+        role: work.role,
         period: work.period,
         summary: work.summary,
+        card: work.card,
         images: work.images,
         technologies: work.technologies,
         categories: ["Full-Stack", "Production Work"],
@@ -95,13 +95,13 @@ const ProjectCaseStudy = () => {
       slug: w.slug,
       title: w.id === "dti" ? "Prayer Bud (DTI)" : w.company,
       route: `/work/${w.slug}`,
-      type: "Work Experience",
+      type: "job",
     }));
     const projectItems = projects.map((p) => ({
       slug: p.slug,
       title: p.title,
       route: `/projects/${p.slug}`,
-      type: "Project",
+      type: "project",
     }));
     return [...workItems, ...projectItems];
   }, []);
@@ -141,7 +141,7 @@ const ProjectCaseStudy = () => {
     <article className="min-h-screen pt-24 pb-28 bg-stone-50 dark:bg-stone-950 text-stone-900 dark:text-stone-100 transition-colors duration-300">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Breadcrumb & Back Affordance */}
-        <div className="flex items-center justify-between mb-8 pb-4 border-b border-stone-200/80 dark:border-stone-800">
+        <div className="mb-8 pb-4 border-b border-stone-200/80 dark:border-stone-800">
           <Link
             to={item.type === "work" ? "/projects#work" : "/projects"}
             className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-stone-500 hover:text-amber-700 dark:text-stone-400 dark:hover:text-amber-400 transition-colors"
@@ -149,19 +149,12 @@ const ProjectCaseStudy = () => {
             <FiArrowLeft className="group-hover:-translate-x-1 transition-transform" />
             {item.type === "work" ? "All Work Experience" : "All Projects"}
           </Link>
-          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-stone-400 dark:text-stone-500">
-            <span>Ayo</span>
-            <span>/</span>
-            <span className="capitalize">{item.type}</span>
-            <span>/</span>
-            <span className="text-stone-700 dark:text-stone-300 truncate max-w-[200px]">{item.title}</span>
-          </div>
         </div>
 
         {/* Hero Header Zone */}
         <header className="mb-12">
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
+            <span className="text-sm font-semibold text-amber-800 dark:text-amber-300">
               {item.type === "work" ? "Work case study" : "Case Study"} · {item.categories.join(" · ")}
             </span>
             {item.highlight && (
@@ -177,50 +170,24 @@ const ProjectCaseStudy = () => {
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.08] text-stone-950 dark:text-white mb-6 text-balance">
-            {item.title}
-          </h1>
+          <StoryTitle>{item.title}</StoryTitle>
 
-          <p className="text-lg sm:text-xl text-stone-600 dark:text-stone-300 leading-relaxed font-normal mb-8 max-w-3xl">
-            {item.summary}
-          </p>
-
-          {/* Quick Context & Meta Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-2xl bg-white dark:bg-stone-900/90 border border-stone-200/90 dark:border-stone-800 shadow-sm mb-8">
-            {item.company && (
-              <div>
-                <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-1">
-                  <FiLayers aria-hidden="true" /> Company / Client
-                </span>
-                <p className="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-100">{item.company}</p>
-              </div>
-            )}
-            <div>
-              <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-1">
-                <FiUser aria-hidden="true" /> Role
-              </span>
-              <p className="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-100 truncate">{item.role}</p>
-            </div>
-            {item.period && (
-              <div>
-                <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-1">
-                  <FiClock aria-hidden="true" /> Timeline
-                </span>
-                <p className="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-100">{item.period}</p>
-              </div>
-            )}
-            <div>
-              <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-1">
-                <FiTrendingUp aria-hidden="true" /> Domain Focus
-              </span>
-              <p className="text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-400">
-                {item.categories[0] || "Full-Stack"}
-              </p>
-            </div>
+          <div className="mb-10 max-w-3xl text-lg leading-relaxed text-stone-700 dark:text-stone-300">
+            <p>{item.card?.intro ?? item.summary}</p>
+            {item.card && <AccentList items={item.card.points} className="mt-5" />}
           </div>
 
+          {/* Company, role and dates. A project role is a full sentence, so it takes two columns. */}
+          <StoryDetails
+            details={[
+              ...(item.company ? [{ label: "Company", value: item.company }] : []),
+              { label: "Role", value: item.role, wide: !item.company },
+              ...(item.period ? [{ label: "When", value: item.period }] : []),
+            ]}
+          />
+
           {/* Action Links Toolbar */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             {item.liveUrl && (
               <a
                 href={item.liveUrl}
@@ -271,86 +238,37 @@ const ProjectCaseStudy = () => {
           </div>
         )}
 
-        <div className="mb-14 space-y-10">
-          <section aria-labelledby="context-heading" className="max-w-3xl">
-            <p className="mb-2 text-sm font-semibold text-amber-800 dark:text-amber-300">Context</p>
-            <h2 id="context-heading" className="sr-only">Project context</h2>
-            <p className="text-base sm:text-lg leading-relaxed text-stone-700 dark:text-stone-300">{caseStudy.problem}</p>
-          </section>
-
-          {item.technologies.length > 0 && (
-            <section aria-label="Tools used">
-              <h2 className="mb-3 text-sm font-semibold text-stone-700 dark:text-stone-300">Tools used</h2>
-              <ul className="flex flex-wrap gap-2">
-                {item.technologies.map((tech) => (
-                  <li key={tech} className="rounded-full border border-stone-300 dark:border-stone-700 bg-white/70 dark:bg-stone-900 px-3 py-1.5 text-sm text-stone-700 dark:text-stone-300">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+        <div className="max-w-3xl space-y-12">
+          <StorySection title="The problem">
+            <p>{caseStudy.problem}</p>
+          </StorySection>
 
           {challengeStories.slice(0, 2).map((story) => (
-            <article key={story.title} className="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 sm:p-7">
-              <p className="mb-2 text-sm font-semibold text-amber-800 dark:text-amber-300">Engineering decision</p>
-              <h2 className="mb-5 text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 dark:text-white">{story.title}</h2>
-              <dl className="grid gap-5 md:grid-cols-2">
-                <div>
-                  <dt className="mb-1 text-sm font-semibold text-stone-500 dark:text-stone-400">Constraint</dt>
-                  <dd className="leading-relaxed text-stone-700 dark:text-stone-300">{story.problem}</dd>
-                </div>
-                <div>
-                  <dt className="mb-1 text-sm font-semibold text-stone-500 dark:text-stone-400">Decision</dt>
-                  <dd className="leading-relaxed text-stone-700 dark:text-stone-300">{story.engineeringSolution || story.engineeringDecision}</dd>
-                </div>
-                <div className="md:col-span-2 border-t border-stone-200 dark:border-stone-800 pt-4">
-                  <dt className="mb-1 text-sm font-semibold text-amber-800 dark:text-amber-300">What changed</dt>
-                  <dd className="leading-relaxed text-stone-800 dark:text-stone-200">{story.impact}</dd>
-                </div>
-              </dl>
-            </article>
+            <StorySection key={story.title} title={story.title}>
+              <p>{story.problem}</p>
+              <h3 className="mt-5 mb-1 text-sm font-semibold text-amber-800 dark:text-amber-300">What I did</h3>
+              <p>{story.engineeringSolution}</p>
+              <h3 className="mt-5 mb-1 text-sm font-semibold text-amber-800 dark:text-amber-300">What changed</h3>
+              <p>{story.impact}</p>
+            </StorySection>
           ))}
 
+          <StoryHighlight title="The result">
+            <p>{caseStudy.impact}</p>
+          </StoryHighlight>
+
+          {item.technologies.length > 0 && (
+            <StorySection title="Tools used">
+              <p>{item.technologies.join(", ")}</p>
+            </StorySection>
+          )}
         </div>
 
-        {/* BOTTOM PAGINATION: NEXT / PREVIOUS STORIES */}
-        <nav
-          aria-label="Story pagination"
-          className="mt-20 pt-10 border-t border-stone-200 dark:border-stone-800 grid grid-cols-1 sm:grid-cols-2 gap-4"
-        >
-          {prevStory ? (
-            <Link
-              to={prevStory.route}
-              className="group p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-amber-500/50 transition-all text-left flex flex-col justify-between"
-            >
-              <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-stone-400 group-hover:text-amber-600 transition-colors">
-                <FiArrowLeft /> Previous {prevStory.type}
-              </span>
-              <span className="text-base font-bold text-stone-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors mt-2">
-                {prevStory.title}
-              </span>
-            </Link>
-          ) : (
-            <div />
-          )}
-
-          {nextStory ? (
-            <Link
-              to={nextStory.route}
-              className="group p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-amber-500/50 transition-all text-right flex flex-col justify-between"
-            >
-              <span className="flex items-center justify-end gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-stone-400 group-hover:text-amber-600 transition-colors">
-                Next {nextStory.type} <FiArrowRight />
-              </span>
-              <span className="text-base font-bold text-stone-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors mt-2">
-                {nextStory.title}
-              </span>
-            </Link>
-          ) : (
-            <div />
-          )}
-        </nav>
+        <StoryPagination
+          label="More case studies"
+          previous={prevStory ? { label: `Previous ${prevStory.type}`, title: prevStory.title, to: prevStory.route } : undefined}
+          next={nextStory ? { label: `Next ${nextStory.type}`, title: nextStory.title, to: nextStory.route } : undefined}
+        />
       </div>
 
     </article>
